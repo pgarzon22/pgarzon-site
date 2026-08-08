@@ -1,0 +1,59 @@
+---
+title: Voice agent for customer activation
+summary: An agent that calls customers who got stuck in their first 72 hours, diagnoses the blocker, and decides when a human is actually needed.
+date: 2026-08-01
+pillar: experiencial
+journeyStage:
+  - onboarding
+  - activacion
+type: voice-agent
+stamp: probado
+version: v0.3
+featured: true
+status: published
+stack:
+  - ElevenLabs
+  - Twilio
+  - n8n
+  - Supabase
+  - GitHub
+problem: >-
+  A customer who doesn't complete a critical setup step in their first 72 hours
+  rarely completes it later. The blocker almost never arrives as a ticket: it
+  arrives as absence, and by the time it shows up in the data it's called churn.
+hypothesis: >-
+  If contact happens inside the window where the customer is still trying, a
+  short conversation can diagnose the blocker and either resolve it or escalate
+  it — without waiting for the customer to ask for help.
+result: >-
+  End-to-end prototype validated with real calls, including tool invocation,
+  data persistence, error handling and technical documentation.
+learned: >-
+  I moved from designing the operational process to building, testing and
+  documenting a working solution, identifying improvements in experience,
+  security, scalability and cost control.
+wouldChange: >-
+  In a next version I'd define stricter criteria for collecting availability,
+  add empathetic responses for personal situations, and an automatic close to
+  avoid long calls. I'd also add bulk customer loading, direct calendar
+  scheduling, local numbers, and activation metrics to measure the agent's real
+  impact.
+---
+
+A voice agent that proactively contacts customers who didn't complete a critical
+setup step during their first 72 hours. The agent diagnoses the blocker, answers
+basic questions, and when human follow-up is needed it logs a traceable request
+**without falsely promising an appointment**.
+
+That last constraint is deliberate, and it's the design decision I'm most
+convinced by. An agent that promises what it can't guarantee resolves the call
+and breaks the relationship. I'd rather it close by telling the truth — "I'll log
+your request" — and leave the commitment to someone who can keep it.
+
+## How it works
+
+The call originates from an automation that identifies customers inside the risk
+window. The agent leads the conversation, and when it needs to know or record
+something it invokes a tool instead of improvising an answer. Everything that
+happens on the call is persisted, including the cases where something fails: an
+agent that leaves no trace of its errors can't be improved.

@@ -1,0 +1,61 @@
+---
+title: Agente de voz para activación de clientes
+summary: Un agente que llama a los clientes que se quedaron atascados en sus primeras 72 horas, diagnostica el bloqueo y decide cuándo hace falta una persona.
+date: 2026-08-01
+pillar: experiencial
+journeyStage:
+  - onboarding
+  - activacion
+type: voice-agent
+stamp: probado
+version: v0.3
+featured: true
+status: published
+stack:
+  - ElevenLabs
+  - Twilio
+  - n8n
+  - Supabase
+  - GitHub
+problem: >-
+  Un cliente que no completa una configuración crítica en sus primeras 72 horas
+  rara vez la completa después. El bloqueo casi nunca llega como ticket: llega
+  como ausencia, y para cuando se ve en los datos ya se llama churn.
+hypothesis: >-
+  Si el contacto ocurre dentro de la ventana en la que el cliente todavía está
+  intentando, una conversación corta puede diagnosticar el bloqueo y resolverlo
+  o escalarlo — sin esperar a que el cliente pida ayuda.
+result: >-
+  Prototipo end-to-end validado con llamadas reales, con invocación de
+  herramientas, persistencia de datos, manejo de errores y documentación
+  técnica.
+learned: >-
+  Pasé de diseñar el proceso operativo a construir, probar y documentar una
+  solución funcional, identificando mejoras de experiencia, seguridad,
+  escalabilidad y control de costos.
+wouldChange: >-
+  En una siguiente versión definiría criterios más estrictos para recopilar la
+  disponibilidad, agregaría respuestas empáticas ante situaciones personales y
+  un cierre automático para evitar llamadas prolongadas. También incorporaría
+  carga masiva de clientes, agendamiento directo en calendario, números locales
+  y métricas de activación para medir el impacto real del agente.
+---
+
+Un agente de voz que contacta proactivamente a clientes que no completaron una
+configuración crítica durante sus primeras 72 horas. El agente diagnostica el
+bloqueo, responde dudas básicas y, cuando se requiere acompañamiento humano,
+registra una solicitud trazable **sin prometer falsamente una cita**.
+
+Esa última restricción es deliberada y es la decisión de diseño de la que estoy
+más convencida. Un agente que promete lo que no puede garantizar resuelve la
+llamada y rompe la relación. Prefiero que cierre diciendo la verdad —"voy a
+dejar registrada tu solicitud"— y que el compromiso lo tome quien pueda
+cumplirlo.
+
+## Cómo funciona
+
+La llamada se origina desde una automatización que identifica a los clientes en
+la ventana de riesgo. El agente conduce la conversación, y cuando necesita saber
+o registrar algo invoca una herramienta en lugar de improvisar una respuesta.
+Todo lo que ocurre en la llamada queda persistido, incluidos los casos en que
+algo falla: un agente que no deja rastro de sus errores no se puede mejorar.

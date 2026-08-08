@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "siteName": "Paula Garzón",
+    "role": "Customer Experience · Operaciones · IA",
+    "tagline": "Diseño sistemas que convierten la experiencia del cliente en crecimiento.",
+    "defaultDescription": "Diseño sistemas que convierten la experiencia del cliente en crecimiento. Conecto señales de clientes con decisiones de negocio, operaciones e inteligencia artificial."
+  },
+  "nav": {
+    "lab": "Lab",
+    "library": "Biblioteca",
+    "writing": "Escritos",
+    "conversations": "Conversaciones",
+    "about": "Sobre mí",
+    "contact": "Contacto",
+    "sections": "Secciones",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchTo": "Ver en inglés",
+    "skipToContent": "Saltar al contenido"
+  },
+  "common": {
+    "comingSoon": "Próximamente",
+    "readMore": "Leer",
+    "related": "Lecturas relacionadas",
+    "relatedLead": "Lo que conecta con esta pieza a través de los tres pilares.",
+    "fallbackNotice": "Esta pieza todavía no está traducida. La muestro en su idioma original.",
+    "externalSubstack": "Leer en Substack",
+    "externalRepo": "Ver el repositorio",
+    "stack": "Stack",
+    "empty": "Todavía no hay nada publicado aquí.",
+    "backToTop": "Volver arriba",
+    "filterAll": "Todo",
+    "filterStage": "Etapa",
+    "filterType": "Tipo",
+    "noResults": "No hay piezas que crucen esos filtros. Todavía.",
+    "clearFilters": "Limpiar filtros",
+    "pieces": "piezas",
+    "piece": "pieza",
+    "notFoundTitle": "Esta página no existe",
+    "notFoundBody": "El enlace que seguiste no lleva a ninguna parte. Puede que la pieza aún no esté publicada.",
+    "notFoundCta": "Ir al inicio"
+  },
+  "home": {
+    "eyebrow": "Customer Experience · Negocio · IA",
+    "heroTitleBefore": "Exploro cómo la IA transforma",
+    "heroTitleTerm": "Customer Experience",
+    "heroTitleAfter": "—y construyo para entender qué funciona",
+    "heroTitleAccent": "de verdad.",
+    "heroLead": "Después de liderar equipos y operaciones de CX en compañías tecnológicas de Latinoamérica, hoy desarrollo experimentos y documento lo que aprendo en el proceso.",
+    "ctaPrimary": "Ver el Lab",
+    "ctaSecondary": "Leer mis escritos",
+    "perspectiveLabel": "Mi perspectiva",
+    "perspective": "Customer Experience debe dejar de operar como una función reactiva y convertirse en un sistema de crecimiento que conecta las señales del cliente con las decisiones del negocio.",
+    "perspectiveCta": "Conocer mi perspectiva",
+    "featuredLabel": "Destacados",
+    "featuredTitle": "Por dónde empezar",
+    "subscribeLabel": "Newsletter",
+    "subscribeTitle": "Escribo sobre lo que voy aprendiendo",
+    "subscribeLead": "Notas sobre CX, operaciones e IA aplicada. Sin calendario fijo: publico cuando tengo algo que vale la pena.",
+    "subscribeCta": "Suscribirme en Substack"
+  },
+  "lab": {
+    "label": "Experiencial",
+    "title": "Lab",
+    "lead": "Agentes, automatizaciones y MVPs que construyo para poner las ideas a prueba. Cada ficha incluye qué aprendí y qué haría distinto — que suele ser lo más útil.",
+    "problem": "El problema",
+    "hypothesis": "La hipótesis",
+    "built": "Qué construí",
+    "howItWorks": "Cómo funciona",
+    "result": "El resultado",
+    "learned": "Qué aprendí",
+    "wouldChange": "Qué haría distinto",
+    "comingSoonTitle": "Los siguientes experimentos están en curso",
+    "comingSoonBody": "Cada ficha sigue el mismo formato: problema, hipótesis, qué construí, qué aprendí y qué haría distinto."
+  },
+  "library": {
+    "label": "Conceptual",
+    "title": "Biblioteca",
+    "lead": "No es una lista de lo que leo: es qué me llevo de cada lectura y dónde la estoy aplicando. Cada entrada apunta al proyecto que la encarna.",
+    "coreIdea": "La idea central",
+    "howIApply": "Cómo la aplico",
+    "embodiedBy": "El proyecto que la encarna",
+    "comingSoonTitle": "Las primeras entradas están en camino",
+    "comingSoonBody": "Formato: la idea central en mis palabras, cómo la aplico y qué proyecto del Lab la encarna. Empiezo por las lecturas que ya están detrás de lo que construyo."
+  },
+  "writing": {
+    "label": "Conceptual",
+    "title": "Escritos",
+    "lead": "Ensayos y frameworks propios. Los ensayos viven en Substack; los frameworks son las herramientas que uso para pensar y que puedes usar tú también.",
+    "essaysTitle": "Ensayos",
+    "frameworksTitle": "Frameworks",
+    "frameworksLead": "Canvas y diagramas descargables.",
+    "frameworksComingSoonTitle": "El primero está en construcción",
+    "frameworksComingSoonBody": "Las herramientas que uso para pensar, en formato descargable. Un framework propio viaja más lejos que un post."
+  },
+  "conversations": {
+    "label": "Relacional",
+    "title": "Conversaciones",
+    "lead": "«Lo que estamos construyendo» es una serie de conversaciones con gente que está redefiniendo la relación entre empresas y clientes. Una pregunta central, tres ideas que me llevo.",
+    "seriesName": "Lo que estamos construyendo",
+    "centralQuestion": "La pregunta central",
+    "takeaways": "Tres ideas que me llevo",
+    "eventsTitle": "Eventos y charlas",
+    "eventsLead": "Dónde he estado y dónde voy a estar.",
+    "comingSoonTitle": "La serie arranca pronto",
+    "comingSoonBody": "Formato: una pregunta central, tres ideas que me llevo. Primeros invitados en camino.",
+    "comingSoonCta": "Avísame cuando salga la primera"
+  },
+  "journey": {
+    "label": "Etapa del journey",
+    "title": "Todo sobre",
+    "lead": "Proyectos, lecturas, ensayos y conversaciones sobre esta etapa, cruzando los tres pilares.",
+    "comingSoonTitle": "Todavía no he publicado nada sobre esta etapa",
+    "comingSoonBody": "Todavía no hay proyectos, lecturas ni conversaciones publicadas sobre esta etapa. Cuando los haya, aparecerán aquí."
+  },
+  "about": {
+    "label": "Sobre mí",
+    "title": "Paula Garzón",
+    "narrative": [
+      "He construido mi carrera alrededor de una pregunta: ¿cómo convertir lo que viven y expresan los clientes en mejores decisiones para el negocio?",
+      "Durante los últimos años he liderado equipos y operaciones de Customer Experience en compañías tecnológicas de Latinoamérica. He trabajado sobre problemas de onboarding, adopción, soporte, retención, churn y reactivación, conectando equipos de CX con Producto, Ingeniería, Marketing, Ventas y Data.",
+      "Esa experiencia me enseñó que Customer Experience no debería funcionar como un área que recibe problemas cuando ya ocurrieron. Puede convertirse en un sistema que detecta señales, coordina decisiones y genera crecimiento.",
+      "Hoy estoy profundizando en la intersección entre Customer Experience, negocio, operaciones e inteligencia artificial. Diseño y construyo experimentos con agentes, automatizaciones y sistemas conversacionales para entender cómo la tecnología puede mejorar la experiencia sin perder contexto, confianza ni responsabilidad.",
+      "Escribo, converso y construyo públicamente porque me interesa participar en una pregunta que todavía estamos resolviendo: ¿cómo cambiarán las relaciones entre empresas y clientes cuando las decisiones y las conversaciones sean compartidas entre personas y sistemas?"
+    ],
+    "trajectoryLabel": "Trayectoria",
+    "trajectoryTitle": "Cuatro tiempos",
+    "trajectory": [
+      {
+        "title": "Aprendí a construir relaciones y comunidades",
+        "org": "Platzi",
+        "body": "Desarrollé una comprensión profunda de Customer Success, educación, comunidad, adopción y comportamiento de usuarios."
+      },
+      {
+        "title": "Aprendí a operar en contextos de velocidad y complejidad",
+        "org": "Baubap",
+        "body": "Combiné experiencia, operación y tecnología dentro de una fintech; ahí empecé a acercarme a la automatización y la IA con Baubot."
+      },
+      {
+        "title": "Aprendí a convertir CX en una operación de negocio",
+        "org": "Alegra",
+        "body": "Amplié mi alcance: un equipo de más de 100 personas, soporte, onboarding, adopción, churn, reactivación y coordinación transversal con otras áreas."
+      },
+      {
+        "title": "Ahora estoy aprendiendo a diseñar los sistemas que vienen",
+        "org": "Hoy",
+        "body": "Convierto esa experiencia ejecutiva en experimentos concretos con agentes de voz, automatizaciones, datos y arquitectura de sistemas."
+      }
+    ],
+    "portraitAlt": "Retrato de Paula Garzón",
+    "linksLabel": "Dónde encontrarme"
+  },
+  "contact": {
+    "label": "Contacto",
+    "title": "Estoy especialmente interesada en lo que todavía no está resuelto.",
+    "speakLead": "Invítame a hablar",
+    "speakBody": "sobre el futuro de Customer Experience, la transformación de las operaciones con IA y el diseño de sistemas que generen valor para clientes y empresas.",
+    "buildLead": "Escríbeme si estás construyendo",
+    "buildBody": "agentes, rediseñando una operación de CX o intentando convertir las señales de tus clientes en mejores decisiones.",
+    "openLead": "También estoy abierta",
+    "openBody": "a proyectos, conversaciones y oportunidades de liderazgo donde pueda conectar CX, negocio, operaciones e inteligencia artificial.",
+    "cta": "Cuéntame qué estás construyendo",
+    "channelsLabel": "Canales"
+  }
+}

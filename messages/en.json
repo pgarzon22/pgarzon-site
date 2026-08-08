@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "siteName": "Paula Garzón",
+    "role": "Customer Experience · Operations · AI",
+    "tagline": "I design systems that turn customer experience into growth.",
+    "defaultDescription": "I design systems that turn customer experience into growth. I connect customer signals with business decisions, operations and artificial intelligence."
+  },
+  "nav": {
+    "lab": "Lab",
+    "library": "Library",
+    "writing": "Writing",
+    "conversations": "Conversations",
+    "about": "About",
+    "contact": "Contact",
+    "sections": "Sections",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchTo": "Ver en español",
+    "skipToContent": "Skip to content"
+  },
+  "common": {
+    "comingSoon": "Coming soon",
+    "readMore": "Read",
+    "related": "Related reading",
+    "relatedLead": "What connects to this piece across the three pillars.",
+    "fallbackNotice": "This piece isn't translated yet. Showing it in its original language.",
+    "externalSubstack": "Read on Substack",
+    "externalRepo": "View the repository",
+    "stack": "Stack",
+    "empty": "Nothing published here yet.",
+    "backToTop": "Back to top",
+    "filterAll": "All",
+    "filterStage": "Stage",
+    "filterType": "Type",
+    "noResults": "No pieces match those filters. Yet.",
+    "clearFilters": "Clear filters",
+    "pieces": "pieces",
+    "piece": "piece",
+    "notFoundTitle": "This page doesn't exist",
+    "notFoundBody": "The link you followed doesn't lead anywhere. The piece may not be published yet.",
+    "notFoundCta": "Go home"
+  },
+  "home": {
+    "eyebrow": "Customer Experience · Business · AI",
+    "heroTitleBefore": "I explore how AI is transforming",
+    "heroTitleTerm": "Customer Experience",
+    "heroTitleAfter": "—and I build to find out what",
+    "heroTitleAccent": "actually works.",
+    "heroLead": "After leading CX teams and operations at technology companies across Latin America, I now build experiments and document what I learn along the way.",
+    "ctaPrimary": "See the Lab",
+    "ctaSecondary": "Read my writing",
+    "perspectiveLabel": "My perspective",
+    "perspective": "Customer Experience must stop operating as a reactive function and become a growth system that connects customer signals with business decisions.",
+    "perspectiveCta": "Read my perspective",
+    "featuredLabel": "Featured",
+    "featuredTitle": "Where to start",
+    "subscribeLabel": "Newsletter",
+    "subscribeTitle": "I write about what I'm learning",
+    "subscribeLead": "Notes on CX, operations and applied AI. No fixed schedule — I publish when I have something worth sending.",
+    "subscribeCta": "Subscribe on Substack"
+  },
+  "lab": {
+    "label": "Experiential",
+    "title": "Lab",
+    "lead": "Agents, automations and MVPs I build to put ideas to the test. Every entry includes what I learned and what I'd do differently — usually the most useful part.",
+    "problem": "The problem",
+    "hypothesis": "The hypothesis",
+    "built": "What I built",
+    "howItWorks": "How it works",
+    "result": "The result",
+    "learned": "What I learned",
+    "wouldChange": "What I'd do differently",
+    "comingSoonTitle": "The next experiments are underway",
+    "comingSoonBody": "Every entry follows the same format: problem, hypothesis, what I built, what I learned and what I'd do differently."
+  },
+  "library": {
+    "label": "Conceptual",
+    "title": "Library",
+    "lead": "Not a list of what I read: what I take from each book and where I'm applying it. Every entry points to the project that embodies it.",
+    "coreIdea": "The core idea",
+    "howIApply": "How I apply it",
+    "embodiedBy": "The project that embodies it",
+    "comingSoonTitle": "The first entries are on the way",
+    "comingSoonBody": "Format: the core idea in my own words, how I apply it, and which Lab project embodies it. Starting with the reading that already sits behind what I build."
+  },
+  "writing": {
+    "label": "Conceptual",
+    "title": "Writing",
+    "lead": "Essays and frameworks of my own. The essays live on Substack; the frameworks are the tools I use to think, and you can use them too.",
+    "essaysTitle": "Essays",
+    "frameworksTitle": "Frameworks",
+    "frameworksLead": "Downloadable canvases and diagrams.",
+    "frameworksComingSoonTitle": "The first one is in progress",
+    "frameworksComingSoonBody": "The tools I use to think, in downloadable form. A framework of your own travels further than a post."
+  },
+  "conversations": {
+    "label": "Relational",
+    "title": "Conversations",
+    "lead": "\"What we're building\" is a series of conversations with people redefining the relationship between companies and customers. One central question, three ideas I take away.",
+    "seriesName": "What we're building",
+    "centralQuestion": "The central question",
+    "takeaways": "Three ideas I take away",
+    "eventsTitle": "Events and talks",
+    "eventsLead": "Where I've been and where I'll be.",
+    "comingSoonTitle": "The series starts soon",
+    "comingSoonBody": "Format: one central question, three ideas I take away. First guests on the way.",
+    "comingSoonCta": "Tell me when the first one lands"
+  },
+  "journey": {
+    "label": "Journey stage",
+    "title": "Everything on",
+    "lead": "Projects, reading, essays and conversations about this stage, across all three pillars.",
+    "comingSoonTitle": "I haven't published anything on this stage yet",
+    "comingSoonBody": "There are no projects, reading or conversations published on this stage yet. When there are, they'll show up here."
+  },
+  "about": {
+    "label": "About",
+    "title": "Paula Garzón",
+    "narrative": [
+      "I've built my career around one question: how do you turn what customers live through and express into better decisions for the business?",
+      "Over the past years I've led Customer Experience teams and operations at technology companies across Latin America. I've worked on onboarding, adoption, support, retention, churn and reactivation, connecting CX teams with Product, Engineering, Marketing, Sales and Data.",
+      "That experience taught me that Customer Experience shouldn't work as an area that receives problems once they've already happened. It can become a system that detects signals, coordinates decisions and generates growth.",
+      "Today I'm going deeper into the intersection of Customer Experience, business, operations and artificial intelligence. I design and build experiments with agents, automations and conversational systems to understand how technology can improve experience without losing context, trust or accountability.",
+      "I write, talk and build in public because I want to take part in a question we're still working out: how will the relationships between companies and customers change when decisions and conversations are shared between people and systems?"
+    ],
+    "trajectoryLabel": "Background",
+    "trajectoryTitle": "Four chapters",
+    "trajectory": [
+      {
+        "title": "I learned to build relationships and communities",
+        "org": "Platzi",
+        "body": "I developed a deep understanding of Customer Success, education, community, adoption and user behavior."
+      },
+      {
+        "title": "I learned to operate in speed and complexity",
+        "org": "Baubap",
+        "body": "I combined experience, operations and technology inside a fintech; that's where I started moving toward automation and AI with Baubot."
+      },
+      {
+        "title": "I learned to turn CX into a business operation",
+        "org": "Alegra",
+        "body": "I widened my scope: a team of more than 100 people, support, onboarding, adoption, churn, reactivation and cross-functional coordination with other areas."
+      },
+      {
+        "title": "Now I'm learning to design the systems coming next",
+        "org": "Today",
+        "body": "I'm turning that executive experience into concrete experiments with voice agents, automations, data and systems architecture."
+      }
+    ],
+    "portraitAlt": "Portrait of Paula Garzón",
+    "linksLabel": "Where to find me"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "I'm especially interested in what hasn't been solved yet.",
+    "speakLead": "Invite me to speak",
+    "speakBody": "about the future of Customer Experience, transforming operations with AI, and designing systems that create value for customers and companies.",
+    "buildLead": "Write to me if you're building",
+    "buildBody": "agents, redesigning a CX operation, or trying to turn your customer signals into better decisions.",
+    "openLead": "I'm also open",
+    "openBody": "to projects, conversations and leadership opportunities where I can connect CX, business, operations and artificial intelligence.",
+    "cta": "Tell me what you're building",
+    "channelsLabel": "Channels"
+  }
+}
