@@ -1,0 +1,114 @@
+---
+title: Guest Experience operating system
+summary: An engine that turns every guest request into a decision with a priority, an SLA, an owner and a spending cap — and that won't let anything sensitive go out without a supervisor's signature.
+date: 2026-08-14
+pillar: experiencial
+journeyStage:
+  - soporte
+  - retencion
+type: internal-tool
+stamp: experimento
+version: v0.1
+status: draft
+stack:
+  - TypeScript
+  - Next.js
+  - Vitest
+problem: >-
+  A short-stay operation growing from 60 to more than 100 units with no Guest
+  Experience operating system: slow replies, missed calls that aren't always
+  recovered, the same problems being solved over and over, no SLA, no QA, no
+  dashboard, and the CEO as the hidden owner of every hard decision. Refunds get
+  decided case by case, with no explicit ceiling, and that eats the margin
+  without anyone seeing it.
+hypothesis: >-
+  If cases are centralized and automatic classification is combined with
+  explicit policies for priority, SLA, action and escalation, a small team
+  replies faster and more consistently, escalates less, and for the first time
+  sees which problems are costing experience and margin.
+result: >-
+  A TypeScript engine with 83 tests and a bilingual demo at /lab/cloud9-demo.
+  Across 24 fictional cases: 48/48 correct classifications in Spanish and
+  English, SLA applied correctly in 100% of combinations, 7 of 7 critical cases
+  escalated with a named owner, and zero sensitive responses sent without
+  approval. Prioritizing lifts SLA compliance from 25% to 37.5% compared with
+  answering in arrival order. The usefulness criterion is still unscored: I have
+  to grade it by hand.
+learned: >-
+  That the flashiest number in the project is the least informative one. I wrote
+  the labels before the rules so accuracy would mean something, and it still
+  came out 48/48 — because the person who wrote the cases and the person who
+  wrote the rules are the same one. That measures internal consistency, not that
+  the system works on Cloud9's real messages. The finding that does matter
+  showed up by accident: 5 of 24 cases had already missed their SLA before
+  anyone opened the inbox, and no work order rescues them. That's a staffing
+  coverage problem, not a software one.
+wouldChange: >-
+  I'd start from a set labeled by the operation rather than by me, even if it
+  were 40 cases, because that's the only way accuracy measures generalization.
+  I'd put the unit's history inside the case and not only in the final
+  aggregate: the system knows unit 401 in Laureles has failed before and doesn't
+  tell the agent at the moment of deciding. And I'd measure approval time
+  separately from response time, because today a sensitive decision looks fast
+  even if the supervisor takes two hours to sign it.
+---
+
+Every guest request comes in as free text and comes out as a decision with an
+owner: category, urgency, priority, SLA minutes, suggested action, escalation
+path and compensation cap. If the decision touches something sensitive — money
+above the cap, a full refund, a safety risk, a public response — it doesn't go
+out until a supervisor signs it.
+
+You can walk the whole thing in [the demo](/lab/cloud9-demo): 24 fictional
+cases, a prioritized inbox, and metrics that recompute with every decision.
+
+## How it works
+
+The engine is plain TypeScript, with no React and no DOM, and it runs entirely
+in the browser. There's no server, no database and no model call: that's why the
+demo lives inside a static site, and why the tests are reproducible.
+
+Classification sits behind an interface, not an implementation. Today a
+rules-based classifier with a Spanish/English lexicon resolves it; tomorrow an
+LLM adapter can take its place without touching policies, metrics or dashboard.
+That boundary is the architectural decision I'm most convinced by: "using AI"
+shouldn't mean the rest of the system depends on a model being available and in
+a good mood.
+
+The engine doesn't speak either. It returns stable codes — `mantenimiento`,
+`reubicar_huesped` — and the human-facing text lives in the site's
+dictionaries. That's what lets one engine serve both versions of the demo, and
+what lets the tests assert about decisions instead of about copy.
+
+## What I decided on purpose
+
+**The compensation cap doesn't forbid, it forces a signature.** A hard limit
+gets skipped over WhatsApp and nobody finds out. One that requires approval
+leaves the exception on record, with a name attached.
+
+**The forbidden state is unreachable, not monitored.** "Zero sensitive responses
+without approval" isn't an alert someone has to watch: the send function throws
+before letting an unsigned decision through. The dashboard metric measures an
+invariant, not a hope. I confirmed it by accident when the gate blocked one of
+my own tests.
+
+**The CEO only gets the structural cases.** A unit that has already failed three
+times goes up to them, because that's a decision about an asset. Everything else
+stops at the supervisor. A system that escalated everything to the CEO would
+have automated their inbox instead of freeing it.
+
+**The human label is always shown**, including when the system gets it right.
+Showing it only on the hits would turn the demo into advertising.
+
+## What the exercise made visible
+
+That order matters, and less than you'd think. Prioritizing lifts SLA compliance
+from 25% to 37.5% compared with answering in arrival order — real, measured, and
+far from the 100% you'd put on a slide. The reason is that 5 of the 24 cases had
+already missed before the shift started, and with one agent and four minutes per
+case, a 15-minute SLA covers two or three critical cases. The fourth one is born
+late no matter what you do.
+
+That uncomfortable number is more useful than the 48/48 on classification. One
+of them says coverage is missing; the other only says I'm consistent with
+myself.
