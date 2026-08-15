@@ -1,0 +1,113 @@
+---
+title: Sistema operativo de Guest Experience
+summary: Un motor que convierte cada solicitud de huésped en una decisión con prioridad, SLA, dueño y tope de gasto — y que no deja salir nada sensible sin la firma de un supervisor.
+date: 2026-08-14
+pillar: experiencial
+journeyStage:
+  - soporte
+  - retencion
+type: internal-tool
+stamp: experimento
+version: v0.1
+status: draft
+stack:
+  - TypeScript
+  - Next.js
+  - Vitest
+problem: >-
+  Una operación de estancias cortas que crece de 60 a más de 100 unidades sin
+  sistema operativo de Guest Experience: respuestas lentas, llamadas perdidas
+  que no siempre se recuperan, los mismos problemas resolviéndose una y otra
+  vez, sin SLA ni QA ni tablero, y con el CEO como dueño oculto de cada decisión
+  difícil. Los refunds se deciden caso a caso, sin techo explícito, y eso se
+  come el margen sin que nadie lo vea.
+hypothesis: >-
+  Si los casos se centralizan y se combinan clasificación automática con
+  políticas explícitas de prioridad, SLA, acción y escalamiento, un equipo
+  pequeño responde más rápido y más parejo, escala menos, y por primera vez ve
+  qué problemas están costando experiencia y margen.
+result: >-
+  Motor en TypeScript con demo bilingüe en /lab/cloud9-demo. Sobre
+  24 casos ficticios: clasificación correcta 48/48 en español e inglés, SLA
+  aplicado correctamente en el 100% de las combinaciones, 7 de 7 casos críticos
+  escalados con dueño, y cero respuestas sensibles enviadas sin aprobación.
+  Priorizar sube el cumplimiento de SLA de 25% a 37,5% frente a atender por
+  orden de llegada. El criterio de utilidad de las recomendaciones sigue sin
+  puntuar: lo tengo que calificar a mano.
+learned: >-
+  Que el número más vistoso del proyecto es el menos informativo. Escribí las
+  etiquetas antes que las reglas para que la precisión significara algo, y aun
+  así dio 48/48, porque quien escribió los casos y quien escribió las reglas
+  somos la misma persona: eso mide consistencia interna, no que el sistema
+  funcione con los mensajes reales de Cloud9. El hallazgo que sí sirve apareció
+  por accidente: 5 de 24 casos ya habían incumplido su SLA antes de que alguien
+  abriera la bandeja, y ningún orden de trabajo los rescata. Ese es un problema
+  de cobertura horaria, no de software.
+wouldChange: >-
+  Empezaría por un set etiquetado por la operación y no por mí, aunque fueran 40
+  casos, porque es la única forma de que la precisión mida generalización.
+  Metería el historial de la unidad dentro del caso y no solo en el agregado
+  final: el sistema sabe que la 401 de Laureles ya falló antes y no se lo dice
+  al agente en el momento en que decide. Y mediría el tiempo de aprobación
+  aparte del tiempo de respuesta, porque hoy una decisión sensible se ve rápida
+  aunque el supervisor tarde dos horas en firmarla.
+---
+
+Cada solicitud de huésped entra como texto libre y sale como una decisión con
+dueño: categoría, urgencia, prioridad, minutos de SLA, acción sugerida, ruta de
+escalamiento y tope de compensación. Si la decisión toca algo sensible —plata
+por encima del tope, un reembolso total, un riesgo de seguridad, una respuesta
+pública— no sale hasta que un supervisor la firme.
+
+Se puede recorrer completo en [la demo](/lab/cloud9-demo): 24 casos ficticios,
+bandeja priorizada, y métricas que se recalculan con cada decisión.
+
+## Cómo funciona
+
+El motor es TypeScript puro, sin React ni DOM, y corre entero en el navegador.
+No hay servidor, ni base de datos, ni llamada a un modelo: por eso la demo vive
+dentro de un sitio estático y por eso las pruebas son reproducibles.
+
+La clasificación está detrás de una interfaz, no de una implementación. Hoy la
+resuelve un clasificador por reglas con léxico en español e inglés; mañana un
+adaptador de LLM puede ocupar su lugar sin tocar políticas, métricas ni tablero.
+Esa frontera es la decisión de arquitectura de la que estoy más convencida:
+"usar IA" no debería significar que el resto del sistema dependa de que un
+modelo esté disponible y de buen humor.
+
+El motor tampoco habla. Devuelve códigos estables —`mantenimiento`,
+`reubicar_huesped`— y el texto para humanos vive en los diccionarios del sitio.
+Es lo que permite que el mismo motor sirva las dos versiones de la demo y que
+las pruebas afirmen sobre decisiones en vez de sobre copy.
+
+## Lo que decidí a propósito
+
+**El tope de compensación no prohíbe, obliga a firmar.** Un límite rígido se
+salta por WhatsApp y nadie se entera. Uno que exige aprobación deja la excepción
+registrada, con nombre.
+
+**El estado prohibido es inalcanzable, no vigilado.** "Cero respuestas sensibles
+sin aprobación" no es una alerta que alguien tenga que mirar: la función que
+envía lanza un error antes de dejar pasar una decisión sin firma. La métrica del
+tablero mide un invariante, no una esperanza. Lo comprobé por accidente cuando
+la compuerta bloqueó una de mis propias pruebas.
+
+**El CEO solo recibe lo estructural.** Una unidad que ya falló tres veces sube a
+él, porque es una decisión sobre un activo. Todo lo demás muere en el
+supervisor. Un sistema que escalara todo al CEO habría automatizado su bandeja
+en vez de liberarla.
+
+**La etiqueta humana se muestra siempre**, también cuando el sistema acierta.
+Enseñarla solo en los aciertos convertiría la demo en publicidad.
+
+## Lo que el ejercicio dejó ver
+
+Que el orden importa y menos de lo que uno cree. Priorizar sube el cumplimiento
+de SLA de 25% a 37,5% frente a contestar por orden de llegada — real, medido,
+pero lejos del 100% que uno pondría en una lámina. La razón es que 5 de los 24
+casos ya habían incumplido antes de empezar, y con un agente y cuatro minutos
+por caso, el SLA de 15 minutos alcanza para dos o tres críticos. El cuarto nace
+tarde hagas lo que hagas.
+
+Ese número incómodo es más útil que el 48/48 de clasificación. Uno dice que hace
+falta cobertura; el otro solo dice que soy consistente conmigo misma.
