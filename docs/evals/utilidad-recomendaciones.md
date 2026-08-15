@@ -16,6 +16,14 @@ Por cada caso, una de tres:
 
 El porcentaje es `(útil + útil con ajuste) / total`.
 
+## Quién puntúa
+
+No quien construyó el motor. Quien lo construyó ya sabe qué regla produjo cada
+recomendación y va a leerla como razonable porque entiende de dónde salió; eso
+no es utilidad, es reconocimiento. Vale cualquier persona con criterio operativo
+que no haya visto `playbook.ts`. Si terminas puntuando tú, dilo al reportar el
+número —ver `protocolo-etiquetado.md`— y trátalo como una autoevaluación.
+
 ## Casos, en el orden en que el sistema los pone
 
 El triage está pre-llenado con lo que produce el motor hoy. Marca la columna y,

@@ -1,0 +1,40 @@
+---
+description: Disciplina de etiquetas y precisión del clasificador de Cloud9
+globs: lib/cloud9/seed.ts,lib/cloud9/classify.ts,lib/cloud9/lexicon.ts
+alwaysApply: false
+---
+
+# Etiquetas antes que reglas
+
+`expected` en `seed.ts` es el juicio humano sobre el caso. Es la vara con la que
+se mide el clasificador, no una variable de ajuste.
+
+## Nunca muevas la vara para que pase el test
+
+Cuando la precisión baje:
+
+```ts
+// ❌ cambiar la etiqueta para que coincida con lo que devuelve el motor
+expected: { category: "ruido", urgency: "alta" }
+
+// ✅ arreglar la regla o el léxico, o dejar el fallo y reportarlo
+```
+
+Si un caso está genuinamente mal etiquetado, corrígelo en un commit aparte que
+**no** toque `classify.ts` ni `lexicon.ts`, y explica en el mensaje por qué el
+juicio anterior estaba mal.
+
+## Un 100% es una alarma, no un logro
+
+Hoy el clasificador acierta 48/48 sobre 24 casos en dos idiomas. Ese número mide
+consistencia interna: las etiquetas y las reglas salieron de la misma cabeza. Al
+reportar precisión di siempre quién etiquetó, cuándo, y contra qué set.
+Protocolo para conseguir etiquetas independientes:
+`docs/evals/protocolo-etiquetado.md`.
+
+## Casos nuevos
+
+Escribe el mensaje y su `expected` **antes** de tocar el léxico, con `rationale`
+en los dos idiomas. Prefiere casos que puedan fallar: mezcla de idiomas, dos
+categorías en un mismo mensaje, tono amable con problema grave, o la palabra más
+visible apuntando a la categoría equivocada.

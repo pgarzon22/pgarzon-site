@@ -73,6 +73,16 @@ que las reglas del clasificador, y el set incluye casos deliberadamente difícil
 pasivo-agresiva). Si el clasificador da 100%, la lectura correcta es que los
 casos quedaron fáciles, no que el sistema es perfecto.
 
+Congelar las etiquetas evita que la vara se mueva, pero no evita que el examen y
+la respuesta salgan de la misma cabeza: los mensajes están escritos con las
+palabras que esa cabeza considera representativas y las reglas reconocen esas
+palabras. Hasta que exista un etiquetado independiente, el criterio 1 se reporta
+como consistencia interna, no como precisión validada. El procedimiento para
+conseguirlo —doble etiquetado ciego, acuerdo entre anotadores, techo humano— está
+en `docs/evals/protocolo-etiquetado.md`, y la maquinaria de medición en
+`lib/cloud9/agreement.ts`. Lo mismo vale para los criterios 6 y 7: los mide quien
+no construyó el sistema.
+
 ## Done
 
 `npm run typecheck`, `npm test`, `npm run lint` y `npm run build` en verde, y el
