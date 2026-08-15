@@ -1,0 +1,47 @@
+---
+description: Invariantes del motor de Cloud9 Guest Ops en lib/cloud9
+globs: lib/cloud9/**/*.ts
+alwaysApply: false
+---
+
+# Motor de Cloud9
+
+TypeScript puro: sin React, sin DOM, sin `fetch`, sin API keys. Corre en Node
+para las pruebas y en el navegador para la demo, y por eso el sitio sigue siendo
+estático. Spec: `docs/specs/cloud9-guest-ops.md`.
+
+## El motor no habla
+
+Devuelve códigos estables; el texto para humanos vive en `messages/*.json`.
+
+```ts
+// ❌ return { action: "Enviar un técnico" }
+// ✅ return { action: "enviar_tecnico" }
+```
+
+Si agregas un código, agrégalo en los dos diccionarios en el mismo cambio.
+`npm run typecheck` falla si `en.json` no espeja a `es.json`.
+
+## La IA es un puerto, no una dependencia
+
+Solo `classify.ts` conoce el léxico. Si `priority.ts`, `playbook.ts` o
+`metrics.ts` importan `lexicon.ts`, la frontera se rompió y un adaptador de LLM
+ya no podría entrar sin reescribir las políticas.
+
+## Lo sensible no se vigila: se vuelve imposible
+
+`send()` lanza antes de dejar salir una decisión sin `approvedBy`. No agregues
+un camino que devuelva `false` o un error silencioso —la métrica
+`sentWithoutApproval` mide un invariante, no una alerta que alguien tenga que
+mirar.
+
+## Determinismo
+
+Nada de `Date.now()`, `Math.random()` ni `new Date()` dentro de una decisión. El
+tiempo entra como dato (`waitingMinutes`, `handledCount`), que es lo que hace
+reproducibles las pruebas.
+
+## TDD
+
+Test que falla → implementación → test que pasa. `npm test` antes de dar por
+cerrado cualquier cambio.

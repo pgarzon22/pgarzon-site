@@ -1,0 +1,46 @@
+---
+description: Reglas del tablero de Cloud9 (componentes cliente y ruta de la demo)
+globs: components/cloud9/**/*.tsx,app/[locale]/lab/cloud9-demo/**/*.tsx
+alwaysApply: false
+---
+
+# Tablero de Cloud9
+
+## Nada de texto quemado
+
+Todo lo visible sale de `copy` (`dict.cloud9`). Un string en el JSX es un bug de
+i18n que el build no atrapa, porque compila igual de bien en los dos idiomas.
+
+## Sin `Intl` en el render
+
+La página se prerenderiza en Node y se hidrata en el navegador, y las dos
+runtimes no siempre traen la misma versión de ICU. Un separador de miles
+distinto es un error de hidratación por una coma. Usa los helpers de
+`components/cloud9/format.ts`.
+
+## `setState` fuera del cuerpo de los efectos
+
+`eslint` lo bloquea con `react-hooks/set-state-in-effect`. Deriva el valor o
+arranca el estado desde el handler:
+
+```tsx
+// ❌ useEffect(() => { setElapsed(0); ... }, [selectedId])
+// ✅ el handler pone `openedAt`; el efecto solo agenda el intervalo,
+//    y `elapsedSeconds` se deriva de `now - openedAt`
+```
+
+## Color y contraste
+
+`fire` es superficie, `fire-ink` es texto: el rojo firma da 2.93:1 sobre hueso y
+no llega a AA. La prioridad se lee siempre en la etiqueta (P1…P4), nunca solo
+por color.
+
+## La etiqueta humana se muestra siempre
+
+También cuando el sistema acierta. Enseñarla solo en los aciertos convertiría la
+demo en publicidad.
+
+## Antes de cerrar
+
+`npm run lint`, `npm run build`, y recorrer la demo completa en
+`/es/lab/cloud9-demo` y `/en/lab/cloud9-demo`.

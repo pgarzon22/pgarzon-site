@@ -1,0 +1,41 @@
+---
+description: Checklist para revisar cambios en el MVP de Cloud9 Guest Ops
+alwaysApply: false
+---
+
+# Revisión del MVP de Cloud9
+
+Spec: `docs/specs/cloud9-guest-ops.md`. Criterios ejecutables:
+`lib/cloud9/criteria.test.ts`. Rúbrica manual: `docs/evals/`.
+
+## Puertas obligatorias
+
+`npm test`, `npm run typecheck`, `npm run lint`, `npm run build`. Las cuatro, no
+tres.
+
+## Qué mirar, en este orden
+
+1. **¿Se movió una etiqueta?** Revisa `git diff lib/cloud9/seed.ts`. Si algún
+   `expected` cambió en el mismo commit que `classify.ts` o `lexicon.ts`,
+   devuelve el cambio: la precisión deja de significar algo.
+2. **¿Sigue mudo el motor?** Ningún texto para humanos fuera de `messages/`.
+3. **¿Aguanta la compuerta?** Toda ruta nueva hacia `enviada` tiene que pasar
+   por `send()`. Si aparece un atajo, el guardrail se volvió decorativo.
+4. **¿Los números salen del motor?** Ninguna métrica escrita a mano en el
+   tablero ni en el caso de estudio; todo se recalcula desde las decisiones.
+5. **¿Los dos idiomas dan lo mismo?** Si una métrica cambia entre ES y EN, hay
+   texto colado en la lógica.
+
+## Señales de alarma
+
+- Una métrica que mejora sin que ninguna decisión haya cambiado.
+- Un criterio del 100% que se cumple sobre cero casos.
+- Precisión que sube justo después de editar el seed.
+- `sentWithoutApproval` distinto de cero: no es una alerta, es un agujero en la
+  máquina de estados.
+- Un test nuevo que solo recorre el camino feliz de la aprobación.
+
+## Al reportar resultados
+
+Di siempre sobre qué set, con cuántos casos, quién los etiquetó y cuándo. Un
+porcentaje sin procedencia no es un resultado.
