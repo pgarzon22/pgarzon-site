@@ -19,6 +19,15 @@ export function percent(value: number): string {
   return `${Math.round(value * 100)}%`;
 }
 
+/**
+ * Segundos con el separador decimal del idioma. Solo la mediana puede salir
+ * fraccionaria, y "1.5 s" en una página en español se lee como un descuido.
+ */
+export function seconds(value: number, locale: Locale): string {
+  const text = Number.isInteger(value) ? String(value) : value.toFixed(1);
+  return locale === "es" ? text.replace(".", ",") : text;
+}
+
 /** Minutos legibles: 45 min, 2 h 30, 1 d. */
 export function duration(minutes: number): string {
   if (minutes < 60) return `${minutes} min`;

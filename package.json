@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "annotation:sheet": "node scripts/hoja-anotacion.mts && node scripts/hoja-anotacion.mts en"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

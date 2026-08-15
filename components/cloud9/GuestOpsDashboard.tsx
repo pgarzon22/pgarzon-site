@@ -13,12 +13,14 @@ import {
   triage,
   type Decision,
   type Role,
+  type SessionEntry,
 } from "@/lib/cloud9";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/taxonomy";
 import { CaseDetail, type CompensationChoice } from "./CaseDetail";
 import { CaseInbox } from "./CaseInbox";
 import { MetricsPanel } from "./MetricsPanel";
+import { SessionPanel } from "./SessionPanel";
 
 type Copy = Dictionary["cloud9"];
 
@@ -43,6 +45,11 @@ export function GuestOpsDashboard({
   const [choice, setChoice] = useState<CompensationChoice>("none");
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [now, setNow] = useState(0);
+  // Segundos acumulados por caso, no los de la última visita: abrir un caso,
+  // irse a otro y volver es exactamente lo que hace caro decidir, y borrar el
+  // primer rato haría ver rápido justo al caso que costó.
+  const [spent, setSpent] = useState<Record<string, number>>({});
+  const [log, setLog] = useState<SessionEntry[]>([]);
 
   const entries = useMemo(
     () =>
@@ -79,17 +86,61 @@ export function GuestOpsDashboard({
   const elapsedSeconds =
     openedAt === null ? 0 : Math.max(0, Math.floor((now - openedAt) / 1000));
 
-  function selectCase(id: string) {
+  /** Segundos del caso abierto ahora mismo, con el mismo redondeo que el reloj
+   * que la persona tiene delante: el registro no debería contradecir lo que se
+   * vio en pantalla. */
+  function liveSeconds(): number {
+    if (openedAt === null) return 0;
+    return Math.max(0, Math.floor((Date.now() - openedAt) / 1000));
+  }
+
+  function accumulate(current: Record<string, number>) {
+    if (selectedId === null || openedAt === null) return current;
+    return {
+      ...current,
+      [selectedId]: (current[selectedId] ?? 0) + liveSeconds(),
+    };
+  }
+
+  function totalSecondsFor(id: string): number {
+    const live = id === selectedId ? liveSeconds() : 0;
+    return (spent[id] ?? 0) + live;
+  }
+
+  function openCase(id: string) {
     setSelectedId(id);
     setChoice("none");
     setOpenedAt(Date.now());
     setNow(Date.now());
   }
 
+  function selectCase(id: string) {
+    setSpent(accumulate);
+    openCase(id);
+  }
+
+  function record(decision: Decision, requiredApproval: boolean) {
+    const seconds = totalSecondsFor(decision.caseId);
+    setSpent((current) => ({ ...current, [decision.caseId]: seconds }));
+    setLog((current) => [
+      ...current,
+      {
+        caseId: decision.caseId,
+        order: current.length + 1,
+        seconds,
+        action: decision.action,
+        followedPlaybook: decision.followedPlaybook,
+        requiredApproval,
+      },
+    ]);
+  }
+
   function advanceFrom(id: string) {
+    // Abre sin acumular: el caso que acaba de salir ya quedó registrado, y
+    // volver a sumarle los mismos segundos lo contaría dos veces.
     const next = inbox.find((entry) => entry.guestCase.id !== id);
     if (next) {
-      selectCase(next.guestCase.id);
+      openCase(next.guestCase.id);
     } else {
       setSelectedId(null);
       setOpenedAt(null);
@@ -131,6 +182,7 @@ export function GuestOpsDashboard({
       ...current,
       [proposal.caseId]: send(proposal),
     }));
+    record(proposal, false);
     advanceFrom(proposal.caseId);
   }
 
@@ -143,6 +195,9 @@ export function GuestOpsDashboard({
       ...current,
       [pending.caseId]: send(approve(pending, "supervisor")),
     }));
+    // El reloj sigue corriendo mientras se busca la firma, y debe: el tiempo
+    // hasta la respuesta incluye lo que tarda la aprobación.
+    record(pending, true);
     advanceFrom(pending.caseId);
   }
 
@@ -152,6 +207,8 @@ export function GuestOpsDashboard({
     setChoice("none");
     setRole("agente");
     setOpenedAt(null);
+    setSpent({});
+    setLog([]);
   }
 
   return (
@@ -234,6 +291,7 @@ export function GuestOpsDashboard({
       </div>
 
       <MetricsPanel metrics={metrics} copy={copy} locale={locale} />
+      <SessionPanel entries={log} copy={copy} locale={locale} />
     </div>
   );
 }
