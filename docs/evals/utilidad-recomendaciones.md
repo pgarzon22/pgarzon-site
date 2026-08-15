@@ -16,6 +16,14 @@ Por cada caso, una de tres:
 
 El porcentaje es `(útil + útil con ajuste) / total`.
 
+## Quién puntúa
+
+No quien construyó el motor. Quien lo construyó ya sabe qué regla produjo cada
+recomendación y va a leerla como razonable porque entiende de dónde salió; eso
+no es utilidad, es reconocimiento. Vale cualquier persona con criterio operativo
+que no haya visto `playbook.ts`. Si terminas puntuando tú, dilo al reportar el
+número —ver `protocolo-etiquetado.md`— y trátalo como una autoevaluación.
+
 ## Casos, en el orden en que el sistema los pone
 
 El triage está pre-llenado con lo que produce el motor hoy. Marca la columna y,
@@ -69,8 +77,21 @@ Anotadas al construir, para no descubrirlas convenientemente después:
 ## Resultado
 
 Fecha: _(pendiente)_
+Quién operó la demo: _(pendiente)_
+Quién condujo la sesión: _(pendiente)_
 Puntaje: _(pendiente)_ / 24
 Porcentaje: _(pendiente)_
 
 Este número va al campo `result` del caso de estudio, con la fecha y con la
 aclaración de quién puntuó.
+
+## Registro de la sesión
+
+Pega aquí el TSV que produce el botón "Copiar registro" al final del tablero, y
+el resumen que lo acompaña. Procedimiento en `guia-sesion.md`.
+
+Mediana: _(pendiente)_ · p90: _(pendiente)_ · sobre 60 s: _(pendiente)_ / 24
+
+```
+(pendiente)
+```

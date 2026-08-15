@@ -123,4 +123,11 @@ export { rulesClassifier } from "./classify";
 export { computeMetrics, type Metrics } from "./metrics";
 export { SLA_MINUTES } from "./priority";
 export { HANDLING_MINUTES, SEED_CASES } from "./seed";
+export {
+  DECISION_BUDGET_SECONDS,
+  sessionToTsv,
+  summarizeSession,
+  type SessionEntry,
+  type SessionSummary,
+} from "./session";
 export * from "./types";
