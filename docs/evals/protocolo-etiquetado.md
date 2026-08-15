@@ -30,6 +30,21 @@ Son independientes entre sí y se pueden conseguir por separado.
 La tercera es la más barata y la que más rápido cambia el caso de estudio: basta
 sentar a alguien frente a `/es/lab/cloud9-demo` sin explicarle nada y cronometrar.
 
+## El paquete para el anotador
+
+Ya está listo y no hay que preparar nada:
+
+- `guia-anotacion.md` — una página con las definiciones y las reglas de la
+  sesión. Es lo único que el anotador lee antes de empezar.
+- `hoja-anotacion.md` (y `.en.md`) — los 24 casos en blanco, con el mismo
+  contexto que vería un agente al abrir la bandeja y sin una sola etiqueta.
+  Se generan desde el seed con `npm run annotation:sheet`, nunca a mano, y
+  `lib/cloud9/hoja-anotacion.test.ts` falla si a la hoja le falta un caso o si
+  se le filtró un juicio previo.
+
+Para los criterios 6 y 7, que también los mide alguien de afuera:
+`guia-sesion.md`.
+
 ## Doble etiquetado ciego
 
 El procedimiento estándar cuando no hay datos reales todavía.
